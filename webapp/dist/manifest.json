@@ -1,0 +1,19 @@
+{
+  "name": "FlyLight",
+  "short_name": "FlyLight",
+  "description": "Управление светом в комнате",
+  "start_url": "/app.htm",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101318",
+  "theme_color": "#101318",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

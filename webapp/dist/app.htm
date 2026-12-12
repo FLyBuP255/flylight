@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#101318">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FlyLight">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <title>FlyLight — Свет в комнате</title>
+  <style>@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url('/manrope-cyr.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url('/manrope-lat.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}:root{--ground:#101318;--plaster:#191D24;--plaster-2:#222731;--line:rgba(255,255,255,0.07);--ink:#EEF1F5;--dim:#8A93A3;--danger:#F0605A;--ok:#4ADE80;--live:#FFC98A;--live-soft:rgba(255,201,138,0.18);--live-ink:#101318;--r-s:10px;--r-m:16px;--r-l:24px;}*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}html,body{margin:0;padding:0;background:var(--ground);color:var(--ink);font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.45;height:100dvh;overflow:hidden;-webkit-font-smoothing:antialiased;}button,input,select{font-family:inherit;}:focus-visible{outline:2px solid var(--live);outline-offset:2px;}.shell{display:flex;flex-direction:column;height:100dvh;max-width:600px;margin:0 auto;position:relative;}.hero-pane{position:relative;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;flex-shrink:0;z-index:2;}.hero-pane::before{content:"";position:absolute;inset:-40px -24px -16px;background:radial-gradient(ellipse 85% 70% at 50% 62%,var(--live-soft),transparent 72%);pointer-events:none;z-index:-1;transition:opacity 0.6s ease,background 0.6s ease;}body.is-off .hero-pane::before{opacity:0.25;}.status-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}.conn-pill{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--dim);}.status-dot{width:8px;height:8px;border-radius:50%;background:#F59E0B;transition:background 0.25s ease;}.status-dot.ok{background:var(--ok);}.status-dot.err{background:var(--danger);}.icon-btn{width:44px;height:44px;border-radius:var(--r-m);border:1px solid var(--line);background:rgba(25,29,36,0.72);color:var(--dim);display:grid;place-items:center;cursor:pointer;transition:color 0.18s ease,background 0.18s ease,transform 0.15s ease;}.icon-btn:hover{color:var(--ink);background:var(--plaster-2);}.icon-btn:active{transform:scale(0.95);}.hero-main{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;}.hero-copy{min-width:0;flex:1;}.hero-title{margin:0;font-size:28px;font-weight:700;letter-spacing:-0.025em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.hero-sub{margin:4px 0 0;font-size:14px;font-weight:500;color:var(--dim);font-variant-numeric:tabular-nums;}.power-btn{width:60px;height:60px;flex-shrink:0;border-radius:50%;border:1px solid var(--line);background:var(--plaster);color:var(--dim);display:grid;place-items:center;cursor:pointer;transition:background 0.22s ease,color 0.22s ease,box-shadow 0.4s ease,transform 0.15s ease;}.power-btn.on{background:var(--live);color:var(--live-ink);border-color:transparent;box-shadow:0 0 28px var(--live-soft);}.power-btn:active{transform:scale(0.94);}.strip-wrap{padding-top:2px;}.strip-canvas{width:100%;height:28px;display:block;}.strip-scale{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:500;color:var(--dim);font-variant-numeric:tabular-nums;margin-top:2px;}.strip-flip-btn{background:none;border:none;color:inherit;font:inherit;padding:4px 8px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:color 0.16s ease,background 0.16s ease;}.strip-flip-btn:hover{color:var(--ink);background:rgba(255,255,255,0.06);}.main-pane{display:flex;flex-direction:column;flex:1;min-height:0;}.content{flex:1;overflow-y:auto;padding:4px 16px 20px;-webkit-overflow-scrolling:touch;order:1;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.14) transparent;}.content::-webkit-scrollbar{width:6px;}.content::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.14);border-radius:999px;}.tabbar{order:2;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(16,19,24,0.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 8px calc(8px + env(safe-area-inset-bottom));flex-shrink:0;}.tab-btn{min-height:48px;background:none;border:none;border-radius:var(--r-s);color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;cursor:pointer;transition:color 0.18s ease,background 0.18s ease;}.tab-btn.active{color:var(--live);}.tab-panel{display:none;flex-direction:column;gap:12px;}.tab-panel.active{display:flex;}.surface{background:var(--plaster);border:1px solid var(--line);border-radius:var(--r-l);padding:16px;}.row-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}.sub-head{margin-top:16px;margin-bottom:10px;}.sec-title{margin:0;font-size:18px;font-weight:700;letter-spacing:-0.015em;}.field-label{font-size:15px;font-weight:600;}.sub-label{font-size:14px;font-weight:600;color:var(--dim);}.num-val{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);}.dim-val{font-size:13px;font-weight:500;color:var(--dim);font-variant-numeric:tabular-nums;}.hint{margin:0 0 12px;font-size:14px;color:var(--dim);}.link-btn{background:none;border:none;color:var(--live);font-size:14px;font-weight:600;min-height:44px;padding:0 6px;cursor:pointer;border-radius:var(--r-s);}.link-btn:hover{background:rgba(255,255,255,0.05);}.big-slider{-webkit-appearance:none;appearance:none;width:100%;height:48px;border-radius:var(--r-m);background:var(--plaster-2);padding:0 8px;cursor:pointer;display:block;}.bri-track{background:linear-gradient(90deg,#1b2029,var(--live));}.big-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:32px;height:32px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 10px rgba(0,0,0,0.45);cursor:pointer;}.big-slider::-moz-range-thumb{width:32px;height:32px;border:none;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 10px rgba(0,0,0,0.45);cursor:pointer;}.slider{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:999px;background:var(--plaster-2);cursor:pointer;display:block;margin:10px 0 4px;}.slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 8px rgba(0,0,0,0.5);cursor:pointer;}.slider::-moz-range-thumb{width:28px;height:28px;border:none;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 8px rgba(0,0,0,0.5);cursor:pointer;}.kelvin-track{height:14px;background:linear-gradient(90deg,#FF8E2B,#FFD59E 45%,#FFF4E8 70%,#CFE4FF);}.slider-block + .slider-block{margin-top:18px;}.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);}.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}.chip-btn{min-height:44px;padding:0 14px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--plaster-2);color:var(--ink);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:background 0.16s ease,color 0.16s ease,border-color 0.16s ease,transform 0.12s ease;}.chip-btn:active{transform:scale(0.97);}.chip-btn.active{background:var(--live);color:var(--live-ink);border-color:transparent;}.kelvin-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px;}.kelvin-chip{min-width:0;min-height:54px;padding:6px 2px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--plaster-2);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:500;cursor:pointer;transition:border-color 0.16s ease,transform 0.12s ease;}.kelvin-chip span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.kelvin-chip.active{border-color:var(--live);background:rgba(255,255,255,0.06);}.kelvin-dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);}.color-readout{display:flex;align-items:center;gap:8px;}.color-dot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,0.35);}.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}.swatch{height:44px;border-radius:var(--r-m);border:2px solid rgba(255,255,255,0.14);cursor:pointer;transition:transform 0.14s ease,border-color 0.16s ease;}.swatch.active{border-color:#FFFFFF;transform:scale(1.03);}.wheel-wrap{display:flex;justify-content:center;padding:4px 0;}.wheel-box{position:relative;width:220px;height:220px;}#colorWheel{width:220px;height:220px;touch-action:none;cursor:crosshair;display:block;}.wheel-marker{position:absolute;width:22px;height:22px;border-radius:50%;border:3px solid #FFFFFF;box-shadow:0 0 0 1.5px rgba(0,0,0,0.55);transform:translate(-50%,-50%);pointer-events:none;left:50%;top:50%;}.scenes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}.scene-row-btn{min-height:54px;background:var(--plaster-2);border:1px solid var(--line);border-radius:var(--r-m);color:var(--ink);padding:8px 12px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;text-align:left;cursor:pointer;position:relative;transition:border-color 0.16s ease,background 0.16s ease,transform 0.12s ease;}.scene-row-btn:active{transform:scale(0.98);}.scene-row-btn.active{border-color:var(--live);background:rgba(255,255,255,0.06);}.scene-chip{width:28px;height:28px;border-radius:var(--r-s);flex-shrink:0;display:grid;place-items:center;color:#101318;}.scene-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.preset-del-btn{width:44px;height:44px;margin:-6px -8px -6px 0;border:none;border-radius:var(--r-s);background:rgba(240,96,90,0.16);color:var(--danger);display:grid;place-items:center;cursor:pointer;flex-shrink:0;}.fav-fx-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}.fav-fx-btn{min-height:48px;background:var(--plaster-2);border:1px solid var(--line);border-radius:var(--r-m);color:var(--ink);padding:8px 12px;font-size:14px;font-weight:600;text-align:left;cursor:pointer;transition:border-color 0.16s ease,background 0.16s ease;}.fav-fx-btn.active{border-color:var(--live);background:rgba(255,255,255,0.07);}.palette-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;}.pal-chip{flex:0 0 auto;width:82px;background:none;border:none;padding:0;color:var(--dim);display:flex;flex-direction:column;align-items:stretch;gap:6px;cursor:pointer;text-align:left;}.pal-swatch{height:44px;border-radius:var(--r-s);border:2px solid var(--line);transition:border-color 0.16s ease,transform 0.14s ease;}.pal-chip.active{color:var(--ink);}.pal-chip.active .pal-swatch{border-color:var(--live);transform:translateY(-1px);}.pal-name{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.input{width:100%;min-height:46px;background:var(--plaster-2);border:1px solid var(--line);color:var(--ink);border-radius:var(--r-m);padding:10px 14px;font-size:15px;}.search-input{margin-bottom:10px;}.fx-list{display:flex;flex-direction:column;gap:6px;max-height:42dvh;overflow-y:auto;}.fx-item{min-height:48px;display:flex;align-items:center;justify-content:space-between;background:var(--plaster-2);border:1px solid transparent;border-radius:var(--r-s);padding:10px 14px;color:var(--ink);font-size:15px;font-weight:500;text-align:left;cursor:pointer;}.fx-item.active{border-color:var(--live);background:rgba(255,255,255,0.06);font-weight:600;}.zone-bar{display:flex;height:22px;border-radius:var(--r-s);overflow:hidden;background:var(--plaster-2);border:1px solid var(--line);gap:2px;}.zone-bar-seg{height:100%;border:none;padding:0;cursor:pointer;min-width:8px;}.zones-list{display:flex;flex-direction:column;gap:10px;margin-top:12px;}.zone-row{background:var(--plaster-2);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;display:flex;flex-direction:column;gap:10px;}.zone-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}.zone-meta{min-width:0;flex:1;}.zone-title{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.zone-range{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;}.zone-actions{display:flex;align-items:center;gap:8px;}.zone-color{width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r-s);background:none;padding:2px;cursor:pointer;}.switch-btn{width:52px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--plaster);position:relative;cursor:pointer;padding:0;transition:background 0.18s ease;}.switch-btn::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--dim);transition:transform 0.18s ease,background 0.18s ease;}.switch-btn.on{background:var(--live);border-color:transparent;}.switch-btn.on::after{transform:translateX(20px);background:var(--live-ink);}.zone-foot{display:flex;justify-content:space-between;gap:8px;}.zone-mini-btn{min-height:36px;padding:0 10px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--plaster);color:var(--dim);font-size:13px;font-weight:500;cursor:pointer;}.zone-mini-btn.danger{color:var(--danger);}.paint-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}.paint-colors{display:flex;flex-wrap:wrap;gap:8px;}.paint-swatch{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,0.22);cursor:pointer;}.paint-swatch.active{border-color:#FFFFFF;transform:scale(1.1);}.brush-sizes{display:flex;gap:6px;}#paintCanvas{width:100%;height:48px;border-radius:var(--r-m);border:1px solid var(--line);background:#0D1015;touch-action:none;display:block;}.music-dot{width:10px;height:10px;border-radius:50%;background:var(--dim);}.music-dot.live{background:var(--live);box-shadow:0 0 12px var(--live);animation:pulse 1.4s ease-in-out infinite;}@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.3);opacity:0.65;}}.info-list{display:flex;flex-direction:column;margin-bottom:12px;}.info-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;}.info-row:last-child{border-bottom:none;}.info-k{color:var(--dim);}.info-v{font-weight:600;font-variant-numeric:tabular-nums;}.primary-btn,.secondary-btn{min-height:46px;border-radius:var(--r-m);padding:0 16px;font-size:15px;font-weight:600;cursor:pointer;border:1px solid transparent;}.secondary-btn{width:100%;margin-top:10px;background:var(--plaster-2);border-color:var(--line);color:var(--ink);}.primary-btn{background:var(--live);color:var(--live-ink);}.modal{position:fixed;inset:0;background:rgba(8,10,14,0.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;z-index:50;}.modal-card{width:100%;max-width:380px;background:var(--plaster);border:1px solid var(--line);border-radius:var(--r-l);padding:18px;}.modal-title{margin:0 0 14px;font-size:18px;font-weight:700;}.modal-body{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}.modal-actions{display:flex;justify-content:flex-end;gap:8px;}.modal-actions .secondary-btn{width:auto;margin-top:0;}.toast{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--plaster-2);color:var(--ink);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,0.45);z-index:60;max-width:calc(100vw - 32px);text-align:center;}.hidden{display:none !important;}@media (min-width:900px){.shell{max-width:1120px;display:grid;grid-template-columns:380px 1fr;gap:24px;padding:24px;align-items:stretch;}.hero-pane{background:var(--plaster);border:1px solid var(--line);border-radius:var(--r-l);padding:22px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;}.hero-pane::before{inset:-30px;}.main-pane{background:transparent;min-height:0;}.tabbar{order:1;border-top:none;background:var(--plaster);border:1px solid var(--line);border-radius:var(--r-m);padding:4px;margin-bottom:14px;backdrop-filter:none;}.tab-btn{flex-direction:row;gap:8px;min-height:44px;font-size:14px;}.tab-btn.active{background:var(--plaster-2);}.content{order:2;padding:0 4px 12px 0;}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="hero-pane">
+      <div class="status-row">
+        <div class="conn-pill">
+          <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+          <span class="status-text" id="statusText">Подключение...</span>
+        </div>
+        <button class="icon-btn" id="hostBtn" type="button" aria-label="Настроить адрес контроллера">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="hero-main">
+        <div class="hero-copy">
+          <h1 class="hero-title" id="heroTitle">Потолок</h1>
+          <p class="hero-sub" id="heroSub">Загрузка состояния</p>
+        </div>
+        <button class="power-btn" id="powerBtn" type="button" aria-label="Включить или выключить свет" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 2v10"/>
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="strip-wrap">
+        <canvas id="stripPreview" class="strip-canvas" height="28" aria-label="Живая визуализация светодиодной ленты"></canvas>
+        <div class="strip-scale">
+          <span id="stripMinNum">354</span>
+          <button type="button" id="flipStripBtn" class="strip-flip-btn" aria-label="Поменять направление полосы">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="17 1 21 5 17 9"/><path d="M3 5h18"/>
+              <polyline points="7 23 3 19 7 15"/><path d="M21 19H3"/>
+            </svg>
+            <span id="liveModeHint">355 диодов</span>
+          </button>
+          <span id="stripMaxNum">0</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-pane">
+      <nav class="tabbar" aria-label="Разделы управления">
+        <button class="tab-btn active" type="button" data-tab="light">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18h6"/>
+            <path d="M10 22h4"/>
+            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+          </svg>
+          <span>Свет</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="effects">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+            <path d="M19 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9L19 15z"/>
+          </svg>
+          <span>Эффекты</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="zones">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="7" height="7" rx="2"/>
+            <rect x="14" y="4" width="7" height="7" rx="2"/>
+            <rect x="3" y="15" width="18" height="5" rx="2"/>
+          </svg>
+          <span>Зоны</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="more">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15 14"/>
+          </svg>
+          <span>Ещё</span>
+        </button>
+      </nav>
+
+      <main class="content">
+        <!-- TAB 1: LIGHT -->
+        <section id="tab-light" class="tab-panel active">
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Яркость</h2>
+              <span class="num-val" id="briValue">100%</span>
+            </div>
+            <input type="range" id="briSlider" class="big-slider bri-track" min="1" max="255" value="255" aria-label="Яркость света">
+            <div class="chip-row" id="briQuick">
+              <button class="chip-btn" type="button" data-bri="26">10%</button>
+              <button class="chip-btn" type="button" data-bri="128">50%</button>
+              <button class="chip-btn" type="button" data-bri="255">100%</button>
+            </div>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Белый свет</h2>
+              <span class="num-val" id="kelvinValue">4000 K</span>
+            </div>
+            <div class="kelvin-chips" id="kelvinChips"></div>
+            <input type="range" id="kelvinSlider" class="slider kelvin-track" min="2000" max="6500" step="50" value="4000" aria-label="Температура белого света">
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Цвет</h2>
+              <span class="color-readout">
+                <span class="color-dot" id="activeColorDot" aria-hidden="true"></span>
+                <span class="num-val" id="activeColorText">#FFFFFF</span>
+              </span>
+            </div>
+            <div class="swatches" id="swatches"></div>
+            <div class="wheel-wrap">
+              <div class="wheel-box">
+                <canvas id="colorWheel" width="240" height="240" aria-label="Цветовой круг"></canvas>
+                <div class="wheel-marker" id="wheelMarker" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Сцены</h2>
+              <button class="link-btn" id="savePresetBtn" type="button">Сохранить сцену</button>
+            </div>
+            <div class="scenes-grid" id="quickScenes"></div>
+
+            <div id="userPresetsWrap" class="presets-wrap hidden">
+              <div class="row-head sub-head">
+                <span class="sub-label">Мои сцены</span>
+                <button class="link-btn" id="editPresetsBtn" type="button">Изменить</button>
+              </div>
+              <div class="scenes-grid" id="userPresets"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: EFFECTS -->
+        <section id="tab-effects" class="tab-panel">
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Избранное</h2>
+            </div>
+            <div class="fav-fx-grid" id="favFxGrid"></div>
+          </div>
+
+          <div class="surface">
+            <div class="slider-block">
+              <div class="row-head">
+                <span class="field-label">Скорость</span>
+                <span class="num-val" id="sxValue">50%</span>
+              </div>
+              <input type="range" id="sxSlider" class="slider" min="0" max="255" value="128" aria-label="Скорость эффекта">
+            </div>
+            <div class="slider-block">
+              <div class="row-head">
+                <span class="field-label">Интенсивность</span>
+                <span class="num-val" id="ixValue">50%</span>
+              </div>
+              <input type="range" id="ixSlider" class="slider" min="0" max="255" value="128" aria-label="Интенсивность эффекта">
+            </div>
+            <div class="switch-row">
+              <span class="field-label">Обратное направление</span>
+              <button type="button" id="revSwitch" class="switch-btn" role="switch" aria-checked="false" aria-label="Обратное направление эффекта"></button>
+            </div>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Палитра</h2>
+              <span class="dim-val" id="palCount"></span>
+            </div>
+            <div class="palette-strip" id="palStrip" role="listbox" aria-label="Палитры цветов"></div>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Все эффекты</h2>
+              <span class="dim-val" id="fxCount"></span>
+            </div>
+            <input type="search" id="fxSearch" class="input search-input" placeholder="Найти эффект по названию" aria-label="Поиск эффекта">
+            <div class="fx-list" id="fxList"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: ZONES -->
+        <section id="tab-zones" class="tab-panel">
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Зоны потолка</h2>
+              <button class="link-btn" id="resetZonesBtn" type="button">Объединить всю ленту</button>
+            </div>
+            <div class="zone-bar" id="zoneBar" aria-label="Карта зон на ленте"></div>
+            <div class="chip-row">
+              <button class="chip-btn" type="button" data-split="2">Разделить на 2</button>
+              <button class="chip-btn" type="button" data-split="3">Разделить на 3</button>
+              <button class="chip-btn" type="button" id="addZoneBtn">Добавить зону</button>
+            </div>
+            <div class="zones-list" id="zonesList"></div>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Подиодная кисть</h2>
+              <button class="link-btn" id="clearPaintBtn" type="button">Сбросить</button>
+            </div>
+            <p class="hint">Выберите цвет и размер кисти, затем проведите пальцем по шкале ниже.</p>
+            <div class="paint-controls">
+              <div class="paint-colors" id="paintColors"></div>
+              <div class="brush-sizes">
+                <button class="chip-btn active" type="button" data-brush="1">1</button>
+                <button class="chip-btn" type="button" data-brush="5">5</button>
+                <button class="chip-btn" type="button" data-brush="15">15</button>
+                <button class="chip-btn" type="button" data-brush="30">30</button>
+              </div>
+            </div>
+            <canvas id="paintCanvas" width="355" height="48" aria-label="Полоса рисования по диодам"></canvas>
+            <div class="strip-scale">
+              <span id="paintMinLabel">354</span>
+              <span id="paintMidLabel">177</span>
+              <span id="paintMaxLabel">0</span>
+            </div>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Поиск диода</h2>
+              <span class="num-val" id="finderVal">Выкл</span>
+            </div>
+            <p class="hint">Зажигает один белый диод для точной разметки зон в комнате.</p>
+            <input type="range" id="finderSlider" class="slider" min="-1" max="354" value="-1" aria-label="Номер диода для поиска">
+          </div>
+        </section>
+
+        <!-- TAB 4: MORE -->
+        <section id="tab-more" class="tab-panel">
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Таймер сна</h2>
+              <span class="num-val" id="timerReadout">Выключен</span>
+            </div>
+            <p class="hint">Лента плавно погаснет по истечении выбранного времени.</p>
+            <div class="chip-row">
+              <button class="chip-btn" type="button" data-timer="15">15 мин</button>
+              <button class="chip-btn" type="button" data-timer="30">30 мин</button>
+              <button class="chip-btn" type="button" data-timer="60">60 мин</button>
+              <button class="chip-btn" type="button" data-timer="120">120 мин</button>
+            </div>
+            <button class="secondary-btn hidden" id="cancelTimerBtn" type="button">Отменить таймер</button>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Цветомузыка с ПК</h2>
+              <span class="music-dot" id="musicDot" aria-hidden="true"></span>
+            </div>
+            <p class="hint" id="musicStatusText">Запустите FlyLight Цветомузыка на компьютере с Windows, чтобы лента реагировала на звук.</p>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Контроллер</h2>
+            </div>
+            <div class="info-list" id="infoList"></div>
+            <button class="secondary-btn" id="moreHostBtn" type="button">Изменить адрес контроллера</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="secondary-btn" id="modalCancel" type="button">Отмена</button>
+        <button class="primary-btn" id="modalOk" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script>
+(() => {
+const DEFAULT_LED_COUNT = 355;
+const KELVIN_PRESETS = [
+{ name: 'Свеча', full: 'Свеча', k: 2200, rgb: [255, 147, 44] },
+{ name: 'Тёплый', full: 'Тёплый белый', k: 2700, rgb: [255, 169, 87] },
+{ name: 'Нейтр.', full: 'Нейтральный белый', k: 4000, rgb: [255, 209, 163] },
+{ name: 'Дневной', full: 'Дневной свет', k: 5500, rgb: [255, 236, 224] },
+{ name: 'Холод.', full: 'Холодный свет', k: 6500, rgb: [255, 249, 253] }
+];
+const QUICK_SWATCHES = [
+{ name: 'Тёплый', rgb: [255, 196, 120] },
+{ name: 'Белый', rgb: [255, 255, 255] },
+{ name: 'Янтарь', rgb: [255, 110, 20] },
+{ name: 'Красный', rgb: [255, 45, 45] },
+{ name: 'Лайм', rgb: [130, 245, 70] },
+{ name: 'Синий', rgb: [45, 130, 255] },
+{ name: 'Бирюза', rgb: [0, 230, 205] },
+{ name: 'Малина', rgb: [255, 55, 135] }
+];
+const SVG_ICONS = {
+sun: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>',
+flame: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+film: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 12h20"/></svg>',
+moon: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+sunset: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2m-7.07 8.93l1.41 1.41M2 18h20M19.07 10.93l-1.41 1.41M8 18a4 4 0 0 1 8 0"/></svg>',
+aurora: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c3-6 6-6 9 0s6 6 9 0"/><path d="M3 10c3-4 6-4 9 0s6 4 9 0"/></svg>',
+soft: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>',
+desk: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+star: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+trash: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/></svg>'
+};
+const BUILTIN_SCENES = [
+{ id: 'bright', ico: 'sun', name: 'Яркий', grad: 'linear-gradient(135deg,#FFF4DE,#FFD79A)', state: { on: true, bri: 255, seg: [{ id: 0, fx: 0, col: [[255, 235, 205]] }] } },
+{ id: 'soft', ico: 'soft', name: 'Мягкий свет', grad: 'linear-gradient(135deg,#FFD9A8,#F6AE68)', state: { on: true, bri: 115, seg: [{ id: 0, fx: 0, col: [[255, 190, 125]] }] } },
+{ id: 'cozy', ico: 'flame', name: 'Уют', grad: 'linear-gradient(135deg,#FFAF60,#FF7832)', state: { on: true, bri: 165, seg: [{ id: 0, fx: 0, col: [[255, 145, 55]] }] } },
+{ id: 'movie', ico: 'film', name: 'Кино', grad: 'linear-gradient(135deg,#3A86FF,#1D4ED8)', state: { on: true, bri: 65, seg: [{ id: 0, fx: 0, col: [[45, 115, 255]] }] } },
+{ id: 'night', ico: 'moon', name: 'Ночник', grad: 'linear-gradient(135deg,#FF8A3D,#B44B1A)', state: { on: true, bri: 25, seg: [{ id: 0, fx: 0, col: [[255, 95, 25]] }] } },
+{ id: 'sunset', ico: 'sunset', name: 'Закат', grad: 'linear-gradient(135deg,#FF7A2F,#FF3D68)', state: { on: true, bri: 215, seg: [{ id: 0, fx: 38, pal: 13, sx: 85, ix: 160 }] } },
+{ id: 'aurora', ico: 'aurora', name: 'Северное сияние', grad: 'linear-gradient(135deg,#34D399,#38BDF8)', state: { on: true, bri: 255, seg: [{ id: 0, fx: 38, pal: 50, sx: 90, ix: 180 }] } },
+{ id: 'desk1', ico: 'desk', name: 'Стол 1', range: [55, 161], grad: 'linear-gradient(135deg,#FFF0D6,#F6C98E)', state: { on: true, bri: 255, seg: [{ id: 0, fx: 0, col: [[255, 224, 185]] }] } },
+{ id: 'desk2', ico: 'desk', name: 'Стол 2', range: [260, 355], grad: 'linear-gradient(135deg,#E2F1FF,#9CC8FF)', state: { on: true, bri: 255, seg: [{ id: 0, fx: 0, col: [[255, 224, 185]] }] } }
+];
+const CURATED_FX = [
+{ match: 'Aurora', label: 'Северное сияние' },
+{ match: 'Fire 2012', label: 'Камин' },
+{ match: 'Pacifica', label: 'Океан' },
+{ match: 'Breathe', label: 'Дыхание' },
+{ match: 'Colorwaves', label: 'Цветные волны' },
+{ match: 'Twinkle', label: 'Мерцание звёзд' },
+{ match: 'Rainbow', label: 'Радуга' },
+{ match: 'Meteor', label: 'Метеор' }
+];
+const PAINT_COLORS = [
+[255, 255, 255], [255, 175, 65], [255, 45, 45],
+[255, 60, 145], [45, 130, 255], [0, 230, 200], [50, 230, 90], [0, 0, 0]
+];
+const $ = (id) => document.getElementById(id);
+function resolveHost() {
+const q = new URLSearchParams(location.search).get('host');
+if (q) {
+const normalized = normalizeHost(q);
+if (normalized) return normalized;
+}
+if (location.protocol.startsWith('http') && location.hostname && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+return location.origin;
+}
+return normalizeHost(localStorage.getItem('flylight_host')) || 'http://192.168.1.223';
+}
+function normalizeHost(raw) {
+let h = String(raw || '').trim().replace(/\/+$/, '');
+if (!h) return '';
+if (!/^https?:\/\//i.test(h)) h = 'http://' + h;
+try {
+const u = new URL(h);
+if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+return u.origin;
+} catch (_) {
+return '';
+}
+}
+const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const app = {
+host: resolveHost(),
+ws: null,
+wsTimer: null,
+state: null,
+info: { leds: { count: DEFAULT_LED_COUNT } },
+effects: [],
+palettes: [],
+palx: {},
+presets: {},
+paintBuffer: [],
+brushColor: PAINT_COLORS[0],
+brushSize: 1,
+activeScene: '',
+customLightName: '',
+editPresets: false,
+sendTimer: null,
+pendingPayload: null,
+liveRgb: null,
+liveFramesAt: 0,
+stripFlip: localStorage.getItem('flylight_strip_flip') !== '0',
+revealStart: performance.now(),
+rafId: 0,
+nlRem: -1
+};
+function ledCount() {
+return (app.info && app.info.leds && app.info.leds.count) || DEFAULT_LED_COUNT;
+}
+function haptic() {
+if (navigator.vibrate) navigator.vibrate(8);
+}
+function toast(msg) {
+const el = $('toast');
+el.textContent = msg;
+el.classList.remove('hidden');
+clearTimeout(toast._t);
+toast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+}
+function setConnStatus(kind, text) {
+const dot = $('statusDot');
+dot.classList.remove('ok', 'err');
+if (kind === 'ok') dot.classList.add('ok');
+if (kind === 'err') dot.classList.add('err');
+$('statusText').textContent = text;
+}
+async function apiGet(path) {
+const res = await fetch(app.host + path, { cache: 'no-store' });
+if (!res.ok) throw new Error('HTTP ' + res.status);
+return res.json();
+}
+function applyOptimistic(payload) {
+if (!app.state) return;
+if (payload.on !== undefined) app.state.on = payload.on;
+if (payload.bri !== undefined) app.state.bri = payload.bri;
+if (payload.nl) app.state.nl = Object.assign({}, app.state.nl || {}, payload.nl);
+if (Array.isArray(payload.seg) && Array.isArray(app.state.seg)) {
+for (const patch of payload.seg) {
+const target = app.state.seg.find((s) => s.id === patch.id);
+if (target) Object.assign(target, patch);
+}
+app.state.seg = app.state.seg.filter((s) => s.stop === undefined || s.stop > 0);
+}
+renderState();
+}
+async function apiState(payload, immediate = false) {
+applyOptimistic(payload);
+if (immediate) {
+clearTimeout(app.sendTimer);
+app.pendingPayload = null;
+return postState(payload);
+}
+app.pendingPayload = Object.assign(app.pendingPayload || {}, payload);
+if (app.sendTimer) return;
+app.sendTimer = setTimeout(async () => {
+app.sendTimer = null;
+const body = app.pendingPayload;
+app.pendingPayload = null;
+if (body) await postState(body);
+}, 65);
+}
+async function postState(payload) {
+try {
+const res = await fetch(app.host + '/json/state', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify(payload)
+});
+if (!res.ok) throw new Error('HTTP ' + res.status);
+} catch (_) {
+setConnStatus('err', 'Нет связи с лентой');
+toast('Нет связи с лентой. Проверьте, что телефон в домашнем Wi-Fi');
+}
+}
+function sendWsLive(on) {
+if (app.ws && app.ws.readyState === 1) {
+try {
+app.ws.send(JSON.stringify({ lv: !!on }));
+} catch (_) {}
+}
+}
+function connectWS() {
+clearTimeout(app.wsTimer);
+if (app.ws) {
+const old = app.ws;
+old.onopen = null;
+old.onmessage = null;
+old.onclose = null;
+old.onerror = null;
+try { old.close(); } catch (_) {}
+}
+const wsUrl = app.host.replace(/^http/, 'ws') + '/ws';
+const ws = new WebSocket(wsUrl);
+ws.binaryType = 'arraybuffer';
+app.ws = ws;
+ws.onopen = () => {
+if (app.ws !== ws) return;
+setConnStatus('ok', 'Подключено');
+if (!document.hidden) sendWsLive(true);
+};
+ws.onmessage = (ev) => {
+if (app.ws !== ws) return;
+if (ev.data instanceof ArrayBuffer) {
+const bytes = new Uint8Array(ev.data);
+if (bytes.length > 4 && bytes[0] === 0x4C) {
+const offset = bytes[1] === 2 ? 4 : 2;
+if (bytes.length > offset) {
+app.liveRgb = bytes.subarray(offset);
+app.liveFramesAt = Date.now();
+}
+}
+return;
+}
+try {
+const data = JSON.parse(ev.data);
+if (data.state) app.state = data.state;
+if (data.info) app.info = data.info;
+if (!data.state && data.on !== undefined) app.state = data;
+syncTimerFromState();
+renderState();
+} catch (_) {}
+};
+ws.onclose = () => {
+if (app.ws !== ws) return;
+setConnStatus('err', 'Переподключение...');
+clearTimeout(app.wsTimer);
+app.wsTimer = setTimeout(connectWS, 2500);
+};
+ws.onerror = () => {
+if (app.ws !== ws) return;
+ws.close();
+};
+}
+async function bootstrap() {
+setConnStatus('warn', 'Подключение...');
+try {
+const [si, eff, pal] = await Promise.all([
+apiGet('/json/si'),
+apiGet('/json/eff'),
+apiGet('/json/pal')
+]);
+app.state = si.state;
+app.info = si.info;
+app.effects = eff;
+app.palettes = pal;
+syncTimerFromState();
+initPaintBuffer();
+renderCatalogs();
+renderState();
+setConnStatus('ok', 'Подключено');
+loadPresets();
+loadPalx();
+connectWS();
+startStripLoop();
+} catch (_) {
+setConnStatus('err', 'Контроллер недоступен');
+toast('Нет связи с лентой. Проверьте, что телефон в домашнем Wi-Fi');
+}
+}
+async function loadPresets() {
+try {
+const raw = await apiGet('/presets.json');
+app.presets = raw || {};
+renderPresets();
+} catch (_) {}
+}
+async function loadPalx() {
+try {
+const first = await apiGet('/json/palx?page=0');
+if (first && first.p) Object.assign(app.palx, first.p);
+const maxPage = Math.min(16, Number(first && first.m) || 0);
+for (let page = 1; page <= maxPage; page++) {
+try {
+const next = await apiGet('/json/palx?page=' + page);
+if (next && next.p) Object.assign(app.palx, next.p);
+} catch (_) {
+break;
+}
+}
+renderPalettesStrip();
+} catch (_) {}
+}
+function rgbHex(rgb) {
+return '#' + rgb.slice(0, 3).map((v) => Math.max(0, Math.min(255, v | 0)).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+function hexToRgb(hex) {
+const m = /^#?([0-9a-f]{6})$/i.exec(hex);
+if (!m) return [255, 255, 255];
+const n = parseInt(m[1], 16);
+return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function kelvinToRgb(kelvin) {
+const temp = Math.max(1000, Math.min(40000, kelvin)) / 100;
+let r, g, b;
+if (temp <= 66) {
+r = 255;
+g = 99.4708025861 * Math.log(temp) - 161.1195681661;
+b = temp <= 19 ? 0 : 138.5177312231 * Math.log(temp - 10) - 305.0447927307;
+} else {
+r = 329.698727446 * Math.pow(temp - 60, -0.1332047592);
+g = 288.1221695283 * Math.pow(temp - 60, -0.0755148492);
+b = 255;
+}
+return [
+Math.max(0, Math.min(255, Math.round(r))),
+Math.max(0, Math.min(255, Math.round(g))),
+Math.max(0, Math.min(255, Math.round(b)))
+];
+}
+function rgbToHsv(r, g, b) {
+const rn = r / 255, gn = g / 255, bn = b / 255;
+const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+const d = max - min;
+let h = 0;
+if (d !== 0) {
+if (max === rn) h = ((gn - bn) / d) % 6;
+else if (max === gn) h = (bn - rn) / d + 2;
+else h = (rn - gn) / d + 4;
+h = Math.round(h * 60);
+if (h < 0) h += 360;
+}
+const s = max === 0 ? 0 : d / max;
+return [h, s, max];
+}
+function hsvToRgb(h, s, v) {
+const f = (n, k = (n + h / 60) % 6) => v - v * s * Math.max(Math.min(k, 4 - k, 1), 0);
+return [Math.round(f(5) * 255), Math.round(f(3) * 255), Math.round(f(1) * 255)];
+}
+function luminance(rgb) {
+return (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+}
+function resolveLiveAccent(st, main) {
+const root = document.documentElement.style;
+if (!st || !st.on) {
+document.body.classList.add('is-off');
+root.setProperty('--live', '#5A6270');
+root.setProperty('--live-soft', 'rgba(90, 98, 112, 0.14)');
+root.setProperty('--live-ink', '#EEF1F5');
+return;
+}
+document.body.classList.remove('is-off');
+let rgb = (main && main.col && main.col[0]) || [255, 201, 138];
+if (main && main.fx && app.palx[String(main.pal)]) {
+const stops = paletteStops(app.palx[String(main.pal)], main.col);
+if (stops.length) {
+const brightStop = stops.find((s) => luminance(s.rgb) >= 0.12) || stops[0];
+rgb = brightStop.rgb;
+}
+}
+if (luminance(rgb) < 0.08) rgb = [255, 201, 138];
+root.setProperty('--live', rgbHex(rgb));
+root.setProperty('--live-soft', `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.18)`);
+root.setProperty('--live-ink', luminance(rgb) > 0.42 ? '#101318' : '#EEF1F5');
+}
+function paletteStops(entry, segCols) {
+const cols = Array.isArray(segCols) && segCols.length ? segCols : [[255, 201, 138], [56, 189, 248], [255, 255, 255]];
+if (!Array.isArray(entry) || !entry.length) {
+return [{ pos: 0, rgb: cols[0] }, { pos: 100, rgb: cols[1] || cols[0] }];
+}
+if (Array.isArray(entry[0])) {
+return entry.map((s) => ({
+pos: Math.round((s[0] / 255) * 100),
+rgb: [s[1], s[2], s[3]]
+}));
+}
+const rainbow = [[255, 55, 55], [255, 200, 45], [55, 225, 115], [45, 165, 255], [255, 70, 175]];
+return entry.map((tok, i) => {
+const pos = entry.length === 1 ? 0 : Math.round((i / (entry.length - 1)) * 100);
+if (tok === 'r') return { pos, rgb: rainbow[i % rainbow.length] };
+if (tok === 'c2') return { pos, rgb: cols[1] || cols[0] };
+if (tok === 'c3') return { pos, rgb: cols[2] || cols[0] };
+return { pos, rgb: cols[0] };
+});
+}
+function paletteGradientCss(palIdx, segCols) {
+const stops = paletteStops(app.palx[String(palIdx)], segCols);
+if (stops.length === 1) return rgbHex(stops[0].rgb);
+return `linear-gradient(90deg, ${stops.map((s) => `${rgbHex(s.rgb)} ${s.pos}%`).join(', ')})`;
+}
+function fxLabel(fxName) {
+const found = CURATED_FX.find((f) => f.match === fxName);
+return found ? found.label : fxName;
+}
+function computeHeroTitle(st, main) {
+if (!st.on) return 'Выключено';
+if (app.activeScene) {
+const sc = BUILTIN_SCENES.find((s) => s.id === app.activeScene);
+if (sc) return sc.name;
+}
+if (main && main.fx > 0) {
+const rawName = app.effects[main.fx] || 'Эффект';
+return fxLabel(rawName);
+}
+if (app.customLightName) return app.customLightName;
+const col = (main && main.col && main.col[0]) || [255, 255, 255];
+if (col[0] > 240 && col[1] > 240 && col[2] > 240) return 'Чистый белый';
+return 'Сплошной цвет';
+}
+function syncTimerFromState() {
+const nl = app.state && app.state.nl;
+if (nl && nl.on && nl.rem >= 0) {
+app.nlRem = nl.rem;
+} else {
+app.nlRem = -1;
+}
+}
+function formatTimer(sec) {
+if (sec <= 0) return 'меньше минуты';
+const m = Math.ceil(sec / 60);
+return `${m} мин`;
+}
+function formatUptime(sec) {
+const s = Number(sec) || 0;
+const d = Math.floor(s / 86400);
+const h = Math.floor((s % 86400) / 3600);
+const m = Math.floor((s % 3600) / 60);
+if (d > 0) return `${d} д ${h} ч`;
+if (h > 0) return `${h} ч ${m} мин`;
+return `${m} мин`;
+}
+function updateStripScaleLabels() {
+const n = ledCount();
+const left = app.stripFlip ? String(n - 1) : '0';
+const right = app.stripFlip ? '0' : String(n - 1);
+$('stripMinNum').textContent = left;
+$('stripMaxNum').textContent = right;
+$('paintMinLabel').textContent = left;
+$('paintMaxLabel').textContent = right;
+}
+function renderState() {
+if (!app.state) return;
+const st = app.state;
+const n = ledCount();
+updateStripScaleLabels();
+$('paintMidLabel').textContent = String(Math.floor(n / 2));
+$('finderSlider').max = String(n - 1);
+const segs = st.seg || [];
+const main = segs.find((s) => s.id === (st.mainseg || 0)) || segs[0];
+resolveLiveAccent(st, main);
+const bri = st.bri || 0;
+const briPct = Math.round((bri / 255) * 100);
+$('heroTitle').textContent = computeHeroTitle(st, main);
+const live = app.info && app.info.live;
+if (live) {
+$('liveModeHint').textContent = 'Цветомузыка с ПК';
+$('musicDot').classList.add('live');
+$('musicStatusText').textContent = 'Сейчас лента играет музыку с компьютера';
+} else {
+$('liveModeHint').textContent = n + ' диодов';
+$('musicDot').classList.remove('live');
+$('musicStatusText').textContent = 'Запустите FlyLight Цветомузыка на компьютере с Windows, чтобы лента реагировала на звук.';
+}
+const subParts = [];
+if (!st.on) {
+subParts.push('Свет выключен');
+} else {
+subParts.push(`${briPct}% яркости`);
+if (live) subParts.push('цветомузыка');
+else if (segs.length > 1) subParts.push(`${segs.length} зоны`);
+}
+if (st.nl && st.nl.on && app.nlRem >= 0) {
+subParts.push(`таймер ${formatTimer(app.nlRem)}`);
+}
+$('heroSub').textContent = subParts.join(', ');
+const pBtn = $('powerBtn');
+pBtn.classList.toggle('on', !!st.on);
+pBtn.setAttribute('aria-pressed', st.on ? 'true' : 'false');
+if (document.activeElement !== $('briSlider')) {
+$('briSlider').value = String(bri);
+$('briValue').textContent = briPct + '%';
+}
+document.querySelectorAll('#briQuick .chip-btn').forEach((b) => {
+b.classList.toggle('active', !!st.on && Math.abs(bri - Number(b.dataset.bri)) <= 6);
+});
+if (main) {
+const col = (main.col && main.col[0]) || [255, 255, 255];
+const hex = rgbHex(col);
+$('activeColorDot').style.background = hex;
+$('activeColorText').textContent = hex;
+updateWheelMarker(col);
+if (document.activeElement !== $('sxSlider')) {
+$('sxSlider').value = String(main.sx ?? 128);
+$('sxValue').textContent = Math.round(((main.sx ?? 128) / 255) * 100) + '%';
+}
+if (document.activeElement !== $('ixSlider')) {
+$('ixSlider').value = String(main.ix ?? 128);
+$('ixValue').textContent = Math.round(((main.ix ?? 128) / 255) * 100) + '%';
+}
+highlightFx(main.fx ?? 0);
+highlightPalette(main.pal ?? 0);
+const revBtn = $('revSwitch');
+if (revBtn) {
+revBtn.classList.toggle('on', !!main.rev);
+revBtn.setAttribute('aria-checked', main.rev ? 'true' : 'false');
+}
+}
+renderTimerState();
+renderInfoList();
+renderZoneBar();
+renderZones();
+}
+function renderTimerState() {
+const nl = app.state && app.state.nl;
+const active = !!(nl && nl.on && app.nlRem >= 0);
+$('cancelTimerBtn').classList.toggle('hidden', !active);
+if (!active) {
+$('timerReadout').textContent = 'Выключен';
+document.querySelectorAll('[data-timer]').forEach((b) => b.classList.remove('active'));
+return;
+}
+const mm = String(Math.floor(app.nlRem / 60)).padStart(2, '0');
+const ss = String(app.nlRem % 60).padStart(2, '0');
+$('timerReadout').textContent = `${mm}:${ss}`;
+document.querySelectorAll('[data-timer]').forEach((b) => {
+b.classList.toggle('active', Number(b.dataset.timer) === Number(nl.dur));
+});
+}
+function renderInfoList() {
+const info = app.info || {};
+const leds = info.leds || {};
+const wifi = info.wifi || {};
+const pwrAmps = ((Number(leds.pwr) || 0) / 1000).toFixed(1).replace('.', ',');
+const maxAmps = ((Number(leds.maxpwr) || 0) / 1000).toFixed(1).replace('.', ',');
+const rows = [
+['Прошивка', `WLED ${info.ver || '—'}`],
+['Сигнал Wi-Fi', wifi.signal !== undefined ? `${wifi.signal}%` : '—'],
+['Время работы', info.uptime !== undefined ? formatUptime(info.uptime) : '—'],
+['Количество диодов', `${ledCount()} шт.`],
+['Ток и лимит', `≈ ${pwrAmps} А / ${maxAmps} А`]
+];
+const list = $('infoList');
+list.innerHTML = '';
+for (const [k, v] of rows) {
+const row = document.createElement('div');
+row.className = 'info-row';
+row.innerHTML = `<span class="info-k">${escapeHtml(k)}</span><span class="info-v">${escapeHtml(v)}</span>`;
+list.appendChild(row);
+}
+}
+function startStripLoop() {
+if (app.rafId) return;
+const tick = (now) => {
+app.rafId = 0;
+if (document.hidden) return;
+drawHeroStrip(now);
+app.rafId = requestAnimationFrame(tick);
+};
+app.rafId = requestAnimationFrame(tick);
+}
+function drawHeroStrip(now) {
+const canvas = $('stripPreview');
+const rect = canvas.getBoundingClientRect();
+if (!rect.width) return;
+const dpr = Math.min(2, window.devicePixelRatio || 1);
+const w = Math.round(rect.width);
+const h = 28;
+if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+canvas.width = w * dpr;
+canvas.height = h * dpr;
+}
+const ctx = canvas.getContext('2d');
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ctx.clearRect(0, 0, w, h);
+const reveal = reducedMotion ? 1 : Math.min(1, (now - app.revealStart) / 700);
+const halfReveal = (w / 2) * (1 - Math.pow(1 - reveal, 3));
+const cx = w / 2;
+const y = Math.round(h / 2);
+ctx.strokeStyle = '#1E242E';
+ctx.lineWidth = 3;
+ctx.lineCap = 'round';
+ctx.beginPath();
+ctx.moveTo(2, y);
+ctx.lineTo(w - 2, y);
+ctx.stroke();
+if (!app.state || !app.state.on) return;
+ctx.save();
+ctx.beginPath();
+ctx.rect(cx - halfReveal, 0, halfReveal * 2, h);
+ctx.clip();
+const useLive = app.liveRgb && (Date.now() - app.liveFramesAt < 3000) && app.liveRgb.length >= 3;
+const briAlpha = Math.max(0.25, (app.state.bri || 0) / 255);
+if (useLive) {
+const totalLeds = Math.floor(app.liveRgb.length / 3);
+const samples = Math.min(w, totalLeds);
+const stepW = w / samples;
+for (let i = 0; i < samples; i++) {
+const rawPos = Math.floor((i / samples) * totalLeds);
+const ledPos = app.stripFlip ? (totalLeds - 1 - rawPos) : rawPos;
+const idx = ledPos * 3;
+const r = app.liveRgb[idx];
+const g = app.liveRgb[idx + 1];
+const b = app.liveRgb[idx + 2];
+const x0 = i * stepW;
+ctx.fillStyle = `rgba(${r},${g},${b},${0.28 * briAlpha})`;
+ctx.fillRect(x0, y - 5, stepW + 1, 10);
+ctx.fillStyle = `rgb(${r},${g},${b})`;
+ctx.fillRect(x0, y - 1.5, stepW + 0.8, 3);
+}
+ctx.restore();
+return;
+}
+const n = ledCount();
+const segs = app.state.seg || [];
+const shift = reducedMotion ? 0 : (now * 0.00018) % 1;
+for (const s of segs) {
+if (!s.on) continue;
+const x0 = ((s.start || 0) / n) * w;
+const x1 = ((s.stop || n) / n) * w;
+const dx0 = app.stripFlip ? (w - x1) : x0;
+const dx1 = app.stripFlip ? (w - x0) : x1;
+const sw = Math.max(2, dx1 - dx0);
+let style;
+if (s.fx && app.palx[String(s.pal)]) {
+const stops = paletteStops(app.palx[String(s.pal)], s.col);
+const grad = app.stripFlip
+? ctx.createLinearGradient(dx1, 0, dx0, 0)
+: ctx.createLinearGradient(dx0, 0, dx1, 0);
+for (const stp of stops) {
+const offset = (stp.pos / 100 + shift) % 1;
+grad.addColorStop(offset, `rgb(${stp.rgb[0]},${stp.rgb[1]},${stp.rgb[2]})`);
+}
+style = grad;
+} else {
+const c = (s.col && s.col[0]) || [255, 255, 255];
+style = `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+ctx.globalAlpha = 0.28 * briAlpha;
+ctx.fillStyle = style;
+ctx.fillRect(dx0, y - 5, sw, 10);
+ctx.globalAlpha = Math.max(0.35, briAlpha);
+ctx.fillStyle = style;
+ctx.fillRect(dx0, y - 1.5, sw, 3);
+}
+ctx.restore();
+}
+function renderKelvinChips() {
+const wrap = $('kelvinChips');
+wrap.innerHTML = '';
+for (const kp of KELVIN_PRESETS) {
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'kelvin-chip';
+btn.dataset.k = String(kp.k);
+btn.innerHTML = `<span class="kelvin-dot" style="background:rgb(${kp.rgb.join(',')})"></span><span>${kp.name}</span>`;
+btn.onclick = () => {
+haptic();
+$('kelvinSlider').value = String(kp.k);
+$('kelvinValue').textContent = kp.k + ' K';
+app.customLightName = kp.full;
+highlightKelvin(kp.k);
+applyColor(kp.rgb, app.customLightName);
+};
+wrap.appendChild(btn);
+}
+}
+function highlightKelvin(k) {
+document.querySelectorAll('.kelvin-chip').forEach((b) => {
+b.classList.toggle('active', Math.abs(Number(b.dataset.k) - k) <= 200);
+});
+}
+function renderSwatches() {
+const wrap = $('swatches');
+wrap.innerHTML = '';
+for (const sw of QUICK_SWATCHES) {
+const b = document.createElement('button');
+b.type = 'button';
+b.className = 'swatch';
+b.title = sw.name;
+b.setAttribute('aria-label', sw.name);
+b.style.background = `rgb(${sw.rgb.join(',')})`;
+b.onclick = () => {
+haptic();
+applyColor(sw.rgb, sw.name);
+};
+wrap.appendChild(b);
+}
+}
+function applyColor(rgb, lightName = '') {
+app.activeScene = '';
+app.customLightName = lightName;
+renderQuickScenes();
+apiState({ on: true, seg: [{ id: (app.state && app.state.mainseg) || 0, fx: 0, col: [rgb] }] });
+}
+function updateWheelMarker(rgb) {
+const [h, s] = rgbToHsv(rgb[0], rgb[1], rgb[2]);
+const rad = (h * Math.PI) / 180;
+const dist = s * 46; // percent of box radius (110/220 = 50%, minus 4% rim)
+const xPct = 50 + Math.cos(rad) * dist;
+const yPct = 50 + Math.sin(rad) * dist;
+const marker = $('wheelMarker');
+marker.style.left = xPct + '%';
+marker.style.top = yPct + '%';
+marker.style.background = rgbHex(rgb);
+}
+function drawColorWheel() {
+const c = $('colorWheel');
+const ctx = c.getContext('2d');
+const r = c.width / 2;
+const img = ctx.createImageData(c.width, c.height);
+for (let y = 0; y < c.height; y++) {
+for (let x = 0; x < c.width; x++) {
+const dx = x - r;
+const dy = y - r;
+const dist = Math.hypot(dx, dy);
+const idx = (y * c.width + x) * 4;
+if (dist <= r - 2) {
+const hue = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
+const sat = Math.min(1, dist / (r - 2));
+const [R, G, B] = hsvToRgb(hue, sat, 1);
+img.data[idx] = R;
+img.data[idx + 1] = G;
+img.data[idx + 2] = B;
+img.data[idx + 3] = 255;
+}
+}
+}
+ctx.putImageData(img, 0, 0);
+const pick = (ev) => {
+const rect = c.getBoundingClientRect();
+const pt = ev.touches ? ev.touches[0] : ev;
+const x = ((pt.clientX - rect.left) / rect.width) * c.width - r;
+const y = ((pt.clientY - rect.top) / rect.height) * c.height - r;
+const dist = Math.min(r - 2, Math.hypot(x, y));
+const hue = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+const sat = dist / (r - 2);
+const rgb = hsvToRgb(hue, sat, 1);
+$('activeColorDot').style.background = rgbHex(rgb);
+$('activeColorText').textContent = rgbHex(rgb);
+updateWheelMarker(rgb);
+applyColor(rgb, 'Свой цвет');
+};
+let dragging = false;
+c.addEventListener('pointerdown', (e) => { dragging = true; c.setPointerCapture(e.pointerId); pick(e); });
+c.addEventListener('pointermove', (e) => { if (dragging) pick(e); });
+c.addEventListener('pointerup', () => { dragging = false; });
+}
+function renderQuickScenes() {
+const wrap = $('quickScenes');
+wrap.innerHTML = '';
+for (const sc of BUILTIN_SCENES) {
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'scene-row-btn' + (app.activeScene === sc.id ? ' active' : '');
+btn.innerHTML = `<span class="scene-chip" style="background:${sc.grad}">${SVG_ICONS[sc.ico]}</span><span class="scene-name">${sc.name}</span>`;
+btn.onclick = () => {
+haptic();
+app.activeScene = sc.id;
+app.customLightName = '';
+const n = ledCount();
+const start = sc.range ? sc.range[0] : 0;
+const stop = sc.range ? Math.min(n, sc.range[1]) : n;
+const primary = Object.assign({ start, stop, on: true, bri: 255, frz: false, rev: false, mi: false }, sc.state.seg[0]);
+const segs = [primary];
+const existing = (app.state && app.state.seg) || [];
+for (const s of existing) {
+if (s.id > 0) segs.push({ id: s.id, stop: 0 });
+}
+apiState({ on: sc.state.on, bri: sc.state.bri, seg: segs }, true);
+renderQuickScenes();
+};
+wrap.appendChild(btn);
+}
+}
+function renderPresets() {
+const list = [];
+for (const [id, val] of Object.entries(app.presets || {})) {
+if (id === '0' || !val || !val.n) continue;
+list.push({ id: Number(id), name: val.n });
+}
+const wrap = $('userPresetsWrap');
+const grid = $('userPresets');
+grid.innerHTML = '';
+if (!list.length) {
+wrap.classList.add('hidden');
+return;
+}
+wrap.classList.remove('hidden');
+for (const p of list.sort((a, b) => a.id - b.id)) {
+const row = document.createElement('div');
+row.className = 'scene-row-btn' + (app.state && app.state.ps === p.id ? ' active' : '');
+row.setAttribute('role', 'button');
+row.tabIndex = 0;
+row.innerHTML = `<span class="scene-chip" style="background:var(--live)">${SVG_ICONS.star}</span><span class="scene-name">${escapeHtml(p.name)}</span>`;
+if (app.editPresets) {
+const del = document.createElement('button');
+del.type = 'button';
+del.className = 'preset-del-btn';
+del.setAttribute('aria-label', 'Удалить сцену ' + p.name);
+del.innerHTML = SVG_ICONS.trash;
+del.onclick = (ev) => {
+ev.stopPropagation();
+apiState({ pdel: p.id }, true).then(() => setTimeout(loadPresets, 300));
+toast('Сцена удалена');
+};
+row.appendChild(del);
+}
+const activate = () => {
+haptic();
+app.activeScene = '';
+app.customLightName = p.name;
+apiState({ ps: p.id }, true);
+renderQuickScenes();
+};
+row.onclick = activate;
+row.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } };
+grid.appendChild(row);
+}
+}
+function escapeHtml(s) {
+return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function renderCatalogs() {
+renderFavFx();
+renderPalettesStrip();
+renderFxList('');
+}
+function renderFavFx() {
+const grid = $('favFxGrid');
+grid.innerHTML = '';
+const currentFx = (app.state && app.state.seg && app.state.seg[0] && app.state.seg[0].fx) ?? 0;
+for (const cf of CURATED_FX) {
+const fxId = app.effects.findIndex((n) => n === cf.match);
+if (fxId < 0) continue;
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'fav-fx-btn' + (fxId === currentFx ? ' active' : '');
+btn.dataset.fx = String(fxId);
+btn.textContent = cf.label;
+btn.onclick = () => {
+haptic();
+app.activeScene = '';
+app.customLightName = '';
+renderQuickScenes();
+apiState({ on: true, seg: [{ id: (app.state && app.state.mainseg) || 0, fx: fxId }] }, true);
+};
+grid.appendChild(btn);
+}
+}
+function renderPalettesStrip() {
+const strip = $('palStrip');
+strip.innerHTML = '';
+$('palCount').textContent = app.palettes.length + ' шт.';
+const segs = (app.state && app.state.seg) || [];
+const main = segs.find((s) => s.id === ((app.state && app.state.mainseg) || 0)) || segs[0];
+const currentPal = main ? (main.pal ?? 0) : 0;
+const segCols = main && main.col;
+app.palettes.forEach((name, idx) => {
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.role = 'option';
+btn.className = 'pal-chip' + (idx === currentPal ? ' active' : '');
+btn.setAttribute('aria-selected', idx === currentPal ? 'true' : 'false');
+btn.dataset.pal = String(idx);
+const grad = paletteGradientCss(idx, segCols);
+btn.innerHTML = `<span class="pal-swatch" style="background:${grad}"></span><span class="pal-name">${escapeHtml(name)}</span>`;
+btn.onclick = () => {
+apiState({ on: true, seg: [{ id: (app.state && app.state.mainseg) || 0, pal: idx }] }, true);
+};
+strip.appendChild(btn);
+});
+}
+function highlightPalette(palId) {
+for (const el of $('palStrip').children) {
+const active = Number(el.dataset.pal) === palId;
+el.classList.toggle('active', active);
+el.setAttribute('aria-selected', active ? 'true' : 'false');
+}
+}
+function renderFxList(query) {
+const q = query.trim().toLowerCase();
+const list = $('fxList');
+list.innerHTML = '';
+const items = app.effects.map((name, id) => ({ id, name, label: fxLabel(name) }));
+const filtered = q ? items.filter((i) => i.name.toLowerCase().includes(q) || i.label.toLowerCase().includes(q)) : items;
+$('fxCount').textContent = filtered.length + ' шт.';
+const currentFx = (app.state && app.state.seg && app.state.seg[0] && app.state.seg[0].fx) ?? 0;
+for (const item of filtered) {
+const b = document.createElement('button');
+b.type = 'button';
+b.className = 'fx-item' + (item.id === currentFx ? ' active' : '');
+b.dataset.fx = String(item.id);
+b.textContent = item.label === item.name ? item.name : `${item.label} (${item.name})`;
+b.onclick = () => {
+haptic();
+app.activeScene = '';
+app.customLightName = '';
+renderQuickScenes();
+apiState({ on: true, seg: [{ id: (app.state && app.state.mainseg) || 0, fx: item.id }] }, true);
+};
+list.appendChild(b);
+}
+}
+function highlightFx(fxId) {
+for (const el of $('fxList').children) {
+el.classList.toggle('active', Number(el.dataset.fx) === fxId);
+}
+for (const el of $('favFxGrid').children) {
+el.classList.toggle('active', Number(el.dataset.fx) === fxId);
+}
+}
+function renderZoneBar() {
+const bar = $('zoneBar');
+const segs = (app.state && app.state.seg) || [];
+const n = ledCount();
+bar.innerHTML = '';
+bar.style.flexDirection = app.stripFlip ? 'row-reverse' : 'row';
+segs.forEach((s, idx) => {
+const len = Math.max(1, (s.stop || n) - (s.start || 0));
+const c = (s.col && s.col[0]) || [255, 255, 255];
+const segBtn = document.createElement('button');
+segBtn.type = 'button';
+segBtn.className = 'zone-bar-seg';
+segBtn.style.flexGrow = String(len);
+segBtn.style.background = s.on ? `rgb(${c.join(',')})` : '#222731';
+segBtn.setAttribute('aria-label', `${s.n || ('Зона ' + (idx + 1))}`);
+segBtn.onclick = () => {
+const row = $('zonesList').querySelector(`.zone-row[data-seg-id="${s.id}"]`);
+if (row) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+};
+bar.appendChild(segBtn);
+});
+}
+function renderZones() {
+const list = $('zonesList');
+const segs = (app.state && app.state.seg) || [];
+const layoutSig = segs.map((s) => `${s.id}:${s.start}:${s.stop}:${s.n || ''}`).join('|');
+if (list.dataset.sig !== layoutSig) {
+list.dataset.sig = layoutSig;
+list.innerHTML = '';
+segs.forEach((s, idx) => {
+const row = document.createElement('div');
+row.className = 'zone-row';
+row.dataset.segId = String(s.id);
+row.dataset.on = s.on ? '1' : '0';
+const hex = rgbHex((s.col && s.col[0]) || [255, 255, 255]);
+const title = s.n ? escapeHtml(s.n) : `Зона ${idx + 1}`;
+row.innerHTML = `
+<div class="zone-top">
+<div class="zone-meta">
+<div class="zone-title">${title}</div>
+<div class="zone-range">диоды ${s.start}–${s.stop}</div>
+</div>
+<div class="zone-actions">
+<input type="color" class="zone-color" value="${hex}" aria-label="Цвет зоны ${idx + 1}">
+<button type="button" role="switch" aria-checked="${s.on ? 'true' : 'false'}" aria-label="Переключить зону ${idx + 1}" class="switch-btn ${s.on ? 'on' : ''}"></button>
+</div>
+</div>
+<input type="range" class="slider zone-bri" min="1" max="255" value="${s.bri ?? 255}" aria-label="Яркость зоны ${idx + 1}">
+<div class="zone-foot">
+<button type="button" class="zone-mini-btn zone-rename">Переименовать</button>
+${s.id > 0 ? '<button type="button" class="zone-mini-btn danger zone-del">Удалить зону</button>' : ''}
+</div>
+`;
+row.querySelector('.zone-color').oninput = (e) => {
+apiState({ seg: [{ id: s.id, fx: 0, col: [hexToRgb(e.target.value)] }] });
+};
+row.querySelector('.switch-btn').onclick = () => {
+const nextOn = row.dataset.on !== '1';
+apiState({ seg: [{ id: s.id, on: nextOn }] }, true);
+};
+row.querySelector('.zone-bri').oninput = (e) => {
+apiState({ seg: [{ id: s.id, bri: Number(e.target.value) }] });
+};
+row.querySelector('.zone-rename').onclick = () => {
+openModal('Переименовать зону', [
+{ name: 'name', label: 'Название зоны', value: s.n || `Зона ${idx + 1}` }
+], (inp) => {
+const name = inp.name.value.trim();
+if (!name) return;
+apiState({ seg: [{ id: s.id, n: name }] }, true);
+toast('Зона переименована');
+});
+};
+const delBtn = row.querySelector('.zone-del');
+if (delBtn) {
+delBtn.onclick = () => {
+apiState({ seg: [{ id: s.id, stop: 0 }] }, true);
+toast('Зона удалена');
+};
+}
+list.appendChild(row);
+});
+return;
+}
+segs.forEach((s) => {
+const row = list.querySelector(`.zone-row[data-seg-id="${s.id}"]`);
+if (!row) return;
+row.dataset.on = s.on ? '1' : '0';
+const sw = row.querySelector('.switch-btn');
+sw.classList.toggle('on', !!s.on);
+sw.setAttribute('aria-checked', s.on ? 'true' : 'false');
+const colInp = row.querySelector('.zone-color');
+if (document.activeElement !== colInp) {
+colInp.value = rgbHex((s.col && s.col[0]) || [255, 255, 255]);
+}
+const briInp = row.querySelector('.zone-bri');
+if (document.activeElement !== briInp) {
+briInp.value = String(s.bri ?? 255);
+}
+});
+}
+function splitZones(parts) {
+const n = ledCount();
+const step = Math.floor(n / parts);
+const maxSeg = (app.info && app.info.leds && app.info.leds.maxseg) || 16;
+const segs = [];
+for (let i = 0; i < maxSeg; i++) {
+if (i < parts) {
+const start = i * step;
+const stop = i === parts - 1 ? n : (i + 1) * step;
+const c = QUICK_SWATCHES[(i * 2) % QUICK_SWATCHES.length].rgb;
+segs.push({ id: i, start, stop, on: true, bri: 255, fx: 0, col: [c] });
+} else {
+segs.push({ id: i, stop: 0 });
+}
+}
+apiState({ on: true, seg: segs }, true);
+toast(`Лента разделена на ${parts} зоны`);
+}
+function resetZones() {
+const n = ledCount();
+const segs = [{ id: 0, start: 0, stop: n, on: true, bri: 255 }];
+const existing = (app.state && app.state.seg) || [];
+for (const s of existing) {
+if (s.id > 0) segs.push({ id: s.id, stop: 0 });
+}
+apiState({ seg: segs }, true);
+toast('Вся лента объединена');
+}
+function initPaintBuffer() {
+const n = ledCount();
+app.paintBuffer = Array.from({ length: n }, () => [0, 0, 0]);
+drawPaintCanvas();
+}
+function renderPaintPalette() {
+const wrap = $('paintColors');
+wrap.innerHTML = '';
+PAINT_COLORS.forEach((rgb, i) => {
+const b = document.createElement('button');
+b.type = 'button';
+b.className = 'paint-swatch' + (i === 0 ? ' active' : '');
+b.style.background = `rgb(${rgb.join(',')})`;
+b.setAttribute('aria-label', i === PAINT_COLORS.length - 1 ? 'Выключить диоды' : 'Цвет кисти');
+b.onclick = () => {
+app.brushColor = rgb;
+for (const el of wrap.children) el.classList.remove('active');
+b.classList.add('active');
+};
+wrap.appendChild(b);
+});
+}
+function drawPaintCanvas() {
+const c = $('paintCanvas');
+const ctx = c.getContext('2d');
+const n = ledCount();
+if (c.width !== n) c.width = n;
+for (let i = 0; i < n; i++) {
+const [r, g, b] = app.paintBuffer[i] || [0, 0, 0];
+const x = app.stripFlip ? (n - 1 - i) : i;
+ctx.fillStyle = `rgb(${r},${g},${b})`;
+ctx.fillRect(x, 0, 1, c.height);
+}
+}
+function setupPaintCanvas() {
+const c = $('paintCanvas');
+let dirty = false;
+let pushTimer = null;
+const paintAt = (ev) => {
+const rect = c.getBoundingClientRect();
+const pt = ev.touches ? ev.touches[0] : ev;
+const ratio = Math.max(0, Math.min(0.9999, (pt.clientX - rect.left) / rect.width));
+const n = ledCount();
+const rawCenter = Math.floor(ratio * n);
+const center = app.stripFlip ? (n - 1 - rawCenter) : rawCenter;
+const half = Math.floor(app.brushSize / 2);
+const start = Math.max(0, center - half);
+const stop = Math.min(n, start + app.brushSize);
+for (let i = start; i < stop; i++) {
+app.paintBuffer[i] = app.brushColor.slice();
+}
+drawPaintCanvas();
+dirty = true;
+if (!pushTimer) {
+pushTimer = setTimeout(() => {
+pushTimer = null;
+if (dirty) {
+dirty = false;
+sendPaintBuffer();
+}
+}, 90);
+}
+};
+let active = false;
+c.addEventListener('pointerdown', (e) => { active = true; c.setPointerCapture(e.pointerId); paintAt(e); });
+c.addEventListener('pointermove', (e) => { if (active) paintAt(e); });
+c.addEventListener('pointerup', () => { active = false; if (dirty) { dirty = false; sendPaintBuffer(); } });
+}
+function sendPaintBuffer() {
+const n = ledCount();
+const ranges = [];
+let i = 0;
+while (i < n) {
+const col = app.paintBuffer[i];
+let j = i + 1;
+while (j < n && app.paintBuffer[j][0] === col[0] && app.paintBuffer[j][1] === col[1] && app.paintBuffer[j][2] === col[2]) {
+j++;
+}
+ranges.push(i, j, col);
+i = j;
+}
+postState({ on: true, seg: [{ id: 0, start: 0, stop: n, i: ranges }] });
+}
+function openModal(title, fields, onSubmit) {
+$('modalTitle').textContent = title;
+const body = $('modalBody');
+body.innerHTML = '';
+const inputs = {};
+for (const f of fields) {
+const lbl = document.createElement('label');
+lbl.className = 'sub-label';
+lbl.textContent = f.label;
+const inp = document.createElement('input');
+inp.className = 'input';
+inp.type = f.type || 'text';
+inp.value = f.value ?? '';
+if (f.placeholder) inp.placeholder = f.placeholder;
+body.appendChild(lbl);
+body.appendChild(inp);
+inputs[f.name] = inp;
+}
+$('modal').classList.remove('hidden');
+$('modalCancel').onclick = () => $('modal').classList.add('hidden');
+$('modalOk').onclick = () => {
+$('modal').classList.add('hidden');
+onSubmit(inputs);
+};
+}
+function openHostModal() {
+openModal('Адрес контроллера WLED', [
+{ name: 'host', label: 'IP или адрес в домашнем Wi-Fi', value: app.host }
+], (inp) => {
+const nextHost = normalizeHost(inp.host.value);
+if (!nextHost) {
+toast('Укажите корректный адрес, например http://192.168.1.223');
+return;
+}
+app.host = nextHost;
+localStorage.setItem('flylight_host', app.host);
+bootstrap();
+});
+}
+function bindEvents() {
+document.querySelectorAll('.tab-btn').forEach((btn) => {
+btn.onclick = () => {
+document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+btn.classList.add('active');
+$('tab-' + btn.dataset.tab).classList.add('active');
+};
+});
+$('powerBtn').onclick = () => {
+haptic();
+const next = !(app.state && app.state.on);
+apiState({ on: next }, true);
+};
+$('briSlider').oninput = (e) => {
+const v = Number(e.target.value);
+$('briValue').textContent = Math.round((v / 255) * 100) + '%';
+apiState({ on: true, bri: v });
+};
+document.querySelectorAll('#briQuick .chip-btn').forEach((b) => {
+b.onclick = () => {
+haptic();
+apiState({ on: true, bri: Number(b.dataset.bri) }, true);
+};
+});
+$('kelvinSlider').oninput = (e) => {
+const k = Number(e.target.value);
+$('kelvinValue').textContent = k + ' K';
+highlightKelvin(k);
+applyColor(kelvinToRgb(k), `Белый ${k} K`);
+};
+$('sxSlider').oninput = (e) => {
+const v = Number(e.target.value);
+$('sxValue').textContent = Math.round((v / 255) * 100) + '%';
+apiState({ seg: [{ id: (app.state && app.state.mainseg) || 0, sx: v }] });
+};
+$('ixSlider').oninput = (e) => {
+const v = Number(e.target.value);
+$('ixValue').textContent = Math.round((v / 255) * 100) + '%';
+apiState({ seg: [{ id: (app.state && app.state.mainseg) || 0, ix: v }] });
+};
+$('revSwitch').onclick = () => {
+haptic();
+const segs = (app.state && app.state.seg) || [];
+const mainId = (app.state && app.state.mainseg) || 0;
+const main = segs.find((s) => s.id === mainId) || segs[0];
+const nextRev = !(main && main.rev);
+apiState({ seg: [{ id: mainId, rev: nextRev }] }, true);
+};
+$('fxSearch').oninput = (e) => renderFxList(e.target.value);
+$('savePresetBtn').onclick = () => {
+const used = Object.keys(app.presets || {}).map(Number).filter((x) => x > 0);
+let nextId = 1;
+while (used.includes(nextId)) nextId++;
+openModal('Сохранить сцену', [
+{ name: 'name', label: 'Название сцены', placeholder: 'Например, Вечер' }
+], async (inp) => {
+const name = inp.name.value.trim() || ('Сцена ' + nextId);
+await apiState({ psave: nextId, n: name }, true);
+setTimeout(loadPresets, 500);
+toast('Сохранено: ' + name);
+});
+};
+$('editPresetsBtn').onclick = () => {
+app.editPresets = !app.editPresets;
+$('editPresetsBtn').textContent = app.editPresets ? 'Готово' : 'Изменить';
+renderPresets();
+};
+$('hostBtn').onclick = openHostModal;
+$('moreHostBtn').onclick = openHostModal;
+$('flipStripBtn').onclick = () => {
+haptic();
+app.stripFlip = !app.stripFlip;
+localStorage.setItem('flylight_strip_flip', app.stripFlip ? '1' : '0');
+updateStripScaleLabels();
+drawHeroStrip(performance.now());
+drawPaintCanvas();
+renderZoneBar();
+};
+document.querySelectorAll('[data-split]').forEach((b) => {
+b.onclick = () => splitZones(Number(b.dataset.split));
+});
+$('resetZonesBtn').onclick = resetZones;
+$('addZoneBtn').onclick = () => {
+const n = ledCount();
+openModal('Добавить зону', [
+{ name: 'start', label: `Начальный диод (0–${n - 1})`, type: 'number', value: '0' },
+{ name: 'stop', label: `Конечный диод (1–${n})`, type: 'number', value: String(Math.min(100, n)) }
+], (inp) => {
+const start = Math.max(0, Math.min(n - 1, Number(inp.start.value) || 0));
+const stop = Math.max(start + 1, Math.min(n, Number(inp.stop.value) || n));
+const segs = (app.state && app.state.seg) || [];
+const usedIds = new Set(segs.map((s) => s.id));
+let id = 0;
+while (usedIds.has(id)) id++;
+apiState({ on: true, seg: [{ id, start, stop, on: true, bri: 255, fx: 0, col: [[255, 180, 90]] }] }, true);
+});
+};
+document.querySelectorAll('[data-brush]').forEach((b) => {
+b.onclick = () => {
+document.querySelectorAll('[data-brush]').forEach((x) => x.classList.remove('active'));
+b.classList.add('active');
+app.brushSize = Number(b.dataset.brush);
+};
+});
+$('clearPaintBtn').onclick = () => {
+initPaintBuffer();
+apiState({ on: true, seg: [{ id: 0, fx: 0, col: [[255, 210, 140]] }] }, true);
+};
+$('finderSlider').oninput = (e) => {
+const idx = Number(e.target.value);
+const n = ledCount();
+if (idx < 0) {
+$('finderVal').textContent = 'Выкл';
+apiState({ on: true, seg: [{ id: 0, frz: false, fx: 0 }] }, true);
+return;
+}
+$('finderVal').textContent = 'Диод #' + idx;
+const ranges = [];
+if (idx > 0) ranges.push(0, idx, [0, 0, 0]);
+ranges.push(idx, idx + 1, [255, 255, 255]);
+if (idx + 1 < n) ranges.push(idx + 1, n, [0, 0, 0]);
+apiState({ on: true, bri: 255, seg: [{ id: 0, start: 0, stop: n, i: ranges }] });
+};
+document.querySelectorAll('[data-timer]').forEach((b) => {
+b.onclick = () => {
+const dur = Number(b.dataset.timer);
+app.nlRem = dur * 60;
+apiState({ on: true, nl: { on: true, dur, mode: 1, tbri: 0 } }, true);
+toast(`Лента погаснет через ${dur} мин`);
+};
+});
+$('cancelTimerBtn').onclick = () => {
+app.nlRem = -1;
+apiState({ nl: { on: false } }, true);
+toast('Таймер отменён');
+};
+setInterval(() => {
+if (app.state && app.state.nl && app.state.nl.on && app.nlRem > 0) {
+app.nlRem -= 1;
+renderTimerState();
+if (app.nlRem % 10 === 0) renderState();
+}
+}, 1000);
+document.addEventListener('visibilitychange', () => {
+if (document.hidden) {
+sendWsLive(false);
+return;
+}
+startStripLoop();
+if (!app.ws || app.ws.readyState !== 1) {
+bootstrap();
+} else {
+sendWsLive(true);
+}
+});
+}
+renderKelvinChips();
+renderQuickScenes();
+renderSwatches();
+drawColorWheel();
+renderPaintPalette();
+setupPaintCanvas();
+bindEvents();
+bootstrap();
+})();
+</script>
+</body>
+</html>

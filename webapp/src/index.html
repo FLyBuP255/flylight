@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#101318">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FlyLight">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <title>FlyLight — Свет в комнате</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="hero-pane">
+      <div class="status-row">
+        <div class="conn-pill">
+          <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+          <span class="status-text" id="statusText">Подключение...</span>
+        </div>
+        <button class="icon-btn" id="hostBtn" type="button" aria-label="Настроить адрес контроллера">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="hero-main">
+        <div class="hero-copy">
+          <h1 class="hero-title" id="heroTitle">Потолок</h1>
+          <p class="hero-sub" id="heroSub">Загрузка состояния</p>
+        </div>
+        <button class="power-btn" id="powerBtn" type="button" aria-label="Включить или выключить свет" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 2v10"/>
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="strip-wrap">
+        <canvas id="stripPreview" class="strip-canvas" height="28" aria-label="Живая визуализация светодиодной ленты"></canvas>
+        <div class="strip-scale">
+          <span id="stripMinNum">354</span>
+          <button type="button" id="flipStripBtn" class="strip-flip-btn" aria-label="Поменять направление полосы">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="17 1 21 5 17 9"/><path d="M3 5h18"/>
+              <polyline points="7 23 3 19 7 15"/><path d="M21 19H3"/>
+            </svg>
+            <span id="liveModeHint">355 диодов</span>
+          </button>
+          <span id="stripMaxNum">0</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-pane">
+      <nav class="tabbar" aria-label="Разделы управления">
+        <button class="tab-btn active" type="button" data-tab="light">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18h6"/>
+            <path d="M10 22h4"/>
+            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+          </svg>
+          <span>Свет</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="effects">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+            <path d="M19 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9L19 15z"/>
+          </svg>
+          <span>Эффекты</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="zones">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="7" height="7" rx="2"/>
+            <rect x="14" y="4" width="7" height="7" rx="2"/>
+            <rect x="3" y="15" width="18" height="5" rx="2"/>
+          </svg>
+          <span>Зоны</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="more">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15 14"/>
+          </svg>
+          <span>Ещё</span>
+        </button>
+      </nav>
+
+      <main class="content">
+        <!-- TAB 1: LIGHT -->
+        <section id="tab-light" class="tab-panel active">
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Яркость</h2>
+              <span class="num-val" id="briValue">100%</span>
+            </div>
+            <input type="range" id="briSlider" class="big-slider bri-track" min="1" max="255" value="255" aria-label="Яркость света">
+            <div class="chip-row" id="briQuick">
+              <button class="chip-btn" type="button" data-bri="26">10%</button>
+              <button class="chip-btn" type="button" data-bri="128">50%</button>
+              <button class="chip-btn" type="button" data-bri="255">100%</button>
+            </div>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Белый свет</h2>
+              <span class="num-val" id="kelvinValue">4000 K</span>
+            </div>
+            <div class="kelvin-chips" id="kelvinChips"></div>
+            <input type="range" id="kelvinSlider" class="slider kelvin-track" min="2000" max="6500" step="50" value="4000" aria-label="Температура белого света">
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Цвет</h2>
+              <span class="color-readout">
+                <span class="color-dot" id="activeColorDot" aria-hidden="true"></span>
+                <span class="num-val" id="activeColorText">#FFFFFF</span>
+              </span>
+            </div>
+            <div class="swatches" id="swatches"></div>
+            <div class="wheel-wrap">
+              <div class="wheel-box">
+                <canvas id="colorWheel" width="240" height="240" aria-label="Цветовой круг"></canvas>
+                <div class="wheel-marker" id="wheelMarker" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Сцены</h2>
+              <button class="link-btn" id="savePresetBtn" type="button">Сохранить сцену</button>
+            </div>
+            <div class="scenes-grid" id="quickScenes"></div>
+
+            <div id="userPresetsWrap" class="presets-wrap hidden">
+              <div class="row-head sub-head">
+                <span class="sub-label">Мои сцены</span>
+                <button class="link-btn" id="editPresetsBtn" type="button">Изменить</button>
+              </div>
+              <div class="scenes-grid" id="userPresets"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: EFFECTS -->
+        <section id="tab-effects" class="tab-panel">
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Избранное</h2>
+            </div>
+            <div class="fav-fx-grid" id="favFxGrid"></div>
+          </div>
+
+          <div class="surface">
+            <div class="slider-block">
+              <div class="row-head">
+                <span class="field-label">Скорость</span>
+                <span class="num-val" id="sxValue">50%</span>
+              </div>
+              <input type="range" id="sxSlider" class="slider" min="0" max="255" value="128" aria-label="Скорость эффекта">
+            </div>
+            <div class="slider-block">
+              <div class="row-head">
+                <span class="field-label">Интенсивность</span>
+                <span class="num-val" id="ixValue">50%</span>
+              </div>
+              <input type="range" id="ixSlider" class="slider" min="0" max="255" value="128" aria-label="Интенсивность эффекта">
+            </div>
+            <div class="switch-row">
+              <span class="field-label">Обратное направление</span>
+              <button type="button" id="revSwitch" class="switch-btn" role="switch" aria-checked="false" aria-label="Обратное направление эффекта"></button>
+            </div>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Палитра</h2>
+              <span class="dim-val" id="palCount"></span>
+            </div>
+            <div class="palette-strip" id="palStrip" role="listbox" aria-label="Палитры цветов"></div>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Все эффекты</h2>
+              <span class="dim-val" id="fxCount"></span>
+            </div>
+            <input type="search" id="fxSearch" class="input search-input" placeholder="Найти эффект по названию" aria-label="Поиск эффекта">
+            <div class="fx-list" id="fxList"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: ZONES -->
+        <section id="tab-zones" class="tab-panel">
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Зоны потолка</h2>
+              <button class="link-btn" id="resetZonesBtn" type="button">Объединить всю ленту</button>
+            </div>
+            <div class="zone-bar" id="zoneBar" aria-label="Карта зон на ленте"></div>
+            <div class="chip-row">
+              <button class="chip-btn" type="button" data-split="2">Разделить на 2</button>
+              <button class="chip-btn" type="button" data-split="3">Разделить на 3</button>
+              <button class="chip-btn" type="button" id="addZoneBtn">Добавить зону</button>
+            </div>
+            <div class="zones-list" id="zonesList"></div>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Подиодная кисть</h2>
+              <button class="link-btn" id="clearPaintBtn" type="button">Сбросить</button>
+            </div>
+            <p class="hint">Выберите цвет и размер кисти, затем проведите пальцем по шкале ниже.</p>
+            <div class="paint-controls">
+              <div class="paint-colors" id="paintColors"></div>
+              <div class="brush-sizes">
+                <button class="chip-btn active" type="button" data-brush="1">1</button>
+                <button class="chip-btn" type="button" data-brush="5">5</button>
+                <button class="chip-btn" type="button" data-brush="15">15</button>
+                <button class="chip-btn" type="button" data-brush="30">30</button>
+              </div>
+            </div>
+            <canvas id="paintCanvas" width="355" height="48" aria-label="Полоса рисования по диодам"></canvas>
+            <div class="strip-scale">
+              <span id="paintMinLabel">354</span>
+              <span id="paintMidLabel">177</span>
+              <span id="paintMaxLabel">0</span>
+            </div>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Поиск диода</h2>
+              <span class="num-val" id="finderVal">Выкл</span>
+            </div>
+            <p class="hint">Зажигает один белый диод для точной разметки зон в комнате.</p>
+            <input type="range" id="finderSlider" class="slider" min="-1" max="354" value="-1" aria-label="Номер диода для поиска">
+          </div>
+        </section>
+
+        <!-- TAB 4: MORE -->
+        <section id="tab-more" class="tab-panel">
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Таймер сна</h2>
+              <span class="num-val" id="timerReadout">Выключен</span>
+            </div>
+            <p class="hint">Лента плавно погаснет по истечении выбранного времени.</p>
+            <div class="chip-row">
+              <button class="chip-btn" type="button" data-timer="15">15 мин</button>
+              <button class="chip-btn" type="button" data-timer="30">30 мин</button>
+              <button class="chip-btn" type="button" data-timer="60">60 мин</button>
+              <button class="chip-btn" type="button" data-timer="120">120 мин</button>
+            </div>
+            <button class="secondary-btn hidden" id="cancelTimerBtn" type="button">Отменить таймер</button>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Цветомузыка с ПК</h2>
+              <span class="music-dot" id="musicDot" aria-hidden="true"></span>
+            </div>
+            <p class="hint" id="musicStatusText">Запустите FlyLight Цветомузыка на компьютере с Windows, чтобы лента реагировала на звук.</p>
+          </div>
+
+          <div class="surface">
+            <div class="row-head">
+              <h2 class="sec-title">Контроллер</h2>
+            </div>
+            <div class="info-list" id="infoList"></div>
+            <button class="secondary-btn" id="moreHostBtn" type="button">Изменить адрес контроллера</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="secondary-btn" id="modalCancel" type="button">Отмена</button>
+        <button class="primary-btn" id="modalOk" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
