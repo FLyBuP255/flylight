@@ -4,6 +4,7 @@ android-app/*.idsig
 android-app/FlyLight.apk
 webapp/src.bak-v1/
 .env*
+**/.env*
 .venv/
 __pycache__/
 *.pyc

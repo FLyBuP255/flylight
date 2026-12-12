@@ -2,6 +2,7 @@ package com.flylight.room;
 
 import android.app.Activity;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.Window;
 import android.webkit.WebResourceError;
@@ -11,7 +12,8 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    private static final String APP_URL = "http://192.168.1.223/app.htm";
+    private static final String ALLOWED_HOST = "192.168.1.223";
+    private static final String APP_URL = "http://" + ALLOWED_HOST + "/app.htm";
 
     private static final String OFFLINE_HTML =
         "<!DOCTYPE html><html lang='ru'><head><meta charset='utf-8'>" +
@@ -25,7 +27,7 @@ public class MainActivity extends Activity {
         "font-size:16px;font-weight:700;cursor:pointer}" +
         "</style></head><body><div class='card'>" +
         "<h1>Нет связи с лентой</h1>" +
-        "<p>Проверьте, что телефон подключён к домашнему Wi-Fi FLy-Home-WiFi.</p>" +
+        "<p>Проверьте, что телефон подключён к домашнему Wi-Fi.</p>" +
         "<button onclick=\"location.replace('" + APP_URL + "')\">Повторить</button>" +
         "</div></body></html>";
 
@@ -50,6 +52,15 @@ public class MainActivity extends Activity {
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
 
         webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
+                Uri uri = req != null ? req.getUrl() : null;
+                if (uri != null && ALLOWED_HOST.equals(uri.getHost())) {
+                    return false;
+                }
+                return true;
+            }
+
             @Override
             public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
                 if (req != null && req.isForMainFrame()) {

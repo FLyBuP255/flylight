@@ -10,6 +10,19 @@ PLATFORM="$ANDROID_HOME/platforms/android-34/android.jar"
 
 export PATH="$JAVA_HOME/bin:$BT:$PATH"
 
+if [ -f "$DIR/.env.keystore" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  source "$DIR/.env.keystore"
+  set +a
+fi
+
+if [ -z "${FLYLIGHT_KEYSTORE_PASS:-}" ]; then
+  echo "Error: set FLYLIGHT_KEYSTORE_PASS env var (or define it in android-app/.env.keystore)." >&2
+  exit 1
+fi
+export FLYLIGHT_KEYSTORE_PASS
+
 BUILD="$DIR/build"
 rm -rf "$BUILD"
 mkdir -p "$BUILD/res" "$BUILD/gen" "$BUILD/classes" "$BUILD/dex"
@@ -40,7 +53,7 @@ with zipfile.ZipFile('unsigned.apk', 'a', compression=zipfile.ZIP_DEFLATED) as z
 ")
 zipalign -f -p 4 "$BUILD/unsigned.apk" "$BUILD/aligned.apk"
 
-# 5. Generate keystore if missing and sign APK
+# 5. Generate keystore if missing and sign APK (passwords read from env, never argv)
 KEYSTORE="$DIR/flylight.keystore"
 if [ ! -f "$KEYSTORE" ]; then
   keytool -genkeypair -v \
@@ -48,15 +61,16 @@ if [ ! -f "$KEYSTORE" ]; then
     -alias flylight \
     -keyalg RSA -keysize 2048 \
     -validity 10000 \
-    -storepass flylight123 -keypass flylight123 \
+    -storepass:env FLYLIGHT_KEYSTORE_PASS \
+    -keypass:env FLYLIGHT_KEYSTORE_PASS \
     -dname "CN=FlyLight, OU=Home, O=FlyLight, L=Home, S=Home, C=RU"
 fi
 
 apksigner sign \
   --ks "$KEYSTORE" \
   --ks-key-alias flylight \
-  --ks-pass pass:flylight123 \
-  --key-pass pass:flylight123 \
+  --ks-pass env:FLYLIGHT_KEYSTORE_PASS \
+  --key-pass env:FLYLIGHT_KEYSTORE_PASS \
   --out "$DIR/FlyLight.apk" \
   "$BUILD/aligned.apk"
 
