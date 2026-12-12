@@ -178,9 +178,9 @@
             <div class="slider-block">
               <div class="row-head">
                 <span class="field-label">Сдвиг центра</span>
-                <span class="num-val" id="ofValue">0</span>
+                <span class="num-val" id="ofValue">6</span>
               </div>
-              <input type="range" id="ofSlider" class="slider" min="-40" max="40" value="0" aria-label="Сдвиг центра эффекта">
+              <input type="range" id="ofSlider" class="slider" min="-40" max="40" value="6" aria-label="Сдвиг центра эффекта">
             </div>
             <div class="switch-row">
               <span class="field-label">Обратное направление</span>
@@ -307,6 +307,7 @@
   <script>
 (() => {
 const DEFAULT_LED_COUNT = 355;
+const DEFAULT_CENTER_OFFSET = 6;
 const KELVIN_PRESETS = [
 { name: 'Свеча', full: 'Свеча', k: 2200, rgb: [255, 147, 44] },
 { name: 'Тёплый', full: 'Тёплый белый', k: 2700, rgb: [255, 169, 87] },
@@ -1061,7 +1062,7 @@ app.customLightName = '';
 const n = ledCount();
 const start = sc.range ? sc.range[0] : 0;
 const stop = sc.range ? Math.min(n, sc.range[1]) : n;
-const primary = Object.assign({ start, stop, on: true, bri: 255, frz: false, rev: false, mi: false }, sc.state.seg[0]);
+const primary = Object.assign({ start, stop, on: true, bri: 255, frz: false, rev: false, mi: false, of: sc.range ? 0 : DEFAULT_CENTER_OFFSET }, sc.state.seg[0]);
 const segs = [primary];
 const existing = (app.state && app.state.seg) || [];
 for (const s of existing) {
@@ -1573,14 +1574,14 @@ app.brushSize = Number(b.dataset.brush);
 });
 $('clearPaintBtn').onclick = () => {
 initPaintBuffer();
-apiState({ on: true, seg: [{ id: 0, fx: 0, col: [[255, 210, 140]] }] }, true);
+apiState({ on: true, seg: [{ id: 0, fx: 0, of: DEFAULT_CENTER_OFFSET, col: [[255, 210, 140]] }] }, true);
 };
 $('finderSlider').oninput = (e) => {
 const idx = Number(e.target.value);
 const n = ledCount();
 if (idx < 0) {
 $('finderVal').textContent = 'Выкл';
-apiState({ on: true, seg: [{ id: 0, frz: false, fx: 0 }] }, true);
+apiState({ on: true, seg: [{ id: 0, frz: false, fx: 0, of: DEFAULT_CENTER_OFFSET }] }, true);
 return;
 }
 $('finderVal').textContent = 'Диод #' + idx;

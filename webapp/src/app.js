@@ -1,5 +1,6 @@
 (() => {
   const DEFAULT_LED_COUNT = 355;
+  const DEFAULT_CENTER_OFFSET = 6;
 
   const KELVIN_PRESETS = [
     { name: 'Свеча', full: 'Свеча', k: 2200, rgb: [255, 147, 44] },
@@ -830,7 +831,7 @@
         const n = ledCount();
         const start = sc.range ? sc.range[0] : 0;
         const stop = sc.range ? Math.min(n, sc.range[1]) : n;
-        const primary = Object.assign({ start, stop, on: true, bri: 255, frz: false, rev: false, mi: false }, sc.state.seg[0]);
+        const primary = Object.assign({ start, stop, on: true, bri: 255, frz: false, rev: false, mi: false, of: sc.range ? 0 : DEFAULT_CENTER_OFFSET }, sc.state.seg[0]);
         const segs = [primary];
         const existing = (app.state && app.state.seg) || [];
         for (const s of existing) {
@@ -1386,7 +1387,7 @@
 
     $('clearPaintBtn').onclick = () => {
       initPaintBuffer();
-      apiState({ on: true, seg: [{ id: 0, fx: 0, col: [[255, 210, 140]] }] }, true);
+      apiState({ on: true, seg: [{ id: 0, fx: 0, of: DEFAULT_CENTER_OFFSET, col: [[255, 210, 140]] }] }, true);
     };
 
     $('finderSlider').oninput = (e) => {
@@ -1394,7 +1395,7 @@
       const n = ledCount();
       if (idx < 0) {
         $('finderVal').textContent = 'Выкл';
-        apiState({ on: true, seg: [{ id: 0, frz: false, fx: 0 }] }, true);
+        apiState({ on: true, seg: [{ id: 0, frz: false, fx: 0, of: DEFAULT_CENTER_OFFSET }] }, true);
         return;
       }
       $('finderVal').textContent = 'Диод #' + idx;
