@@ -175,6 +175,13 @@
               </div>
               <input type="range" id="ixSlider" class="slider" min="0" max="255" value="128" aria-label="Интенсивность эффекта">
             </div>
+            <div class="slider-block">
+              <div class="row-head">
+                <span class="field-label">Сдвиг центра</span>
+                <span class="num-val" id="ofValue">0</span>
+              </div>
+              <input type="range" id="ofSlider" class="slider" min="-40" max="40" value="0" aria-label="Сдвиг центра эффекта">
+            </div>
             <div class="switch-row">
               <span class="field-label">Обратное направление</span>
               <button type="button" id="revSwitch" class="switch-btn" role="switch" aria-checked="false" aria-label="Обратное направление эффекта"></button>
@@ -785,6 +792,11 @@ $('sxValue').textContent = Math.round(((main.sx ?? 128) / 255) * 100) + '%';
 if (document.activeElement !== $('ixSlider')) {
 $('ixSlider').value = String(main.ix ?? 128);
 $('ixValue').textContent = Math.round(((main.ix ?? 128) / 255) * 100) + '%';
+}
+if (document.activeElement !== $('ofSlider')) {
+const ofVal = main.of ?? 0;
+$('ofSlider').value = String(ofVal);
+$('ofValue').textContent = ofVal > 0 ? `+${ofVal}` : String(ofVal);
 }
 highlightFx(main.fx ?? 0);
 highlightPalette(main.pal ?? 0);
@@ -1489,6 +1501,11 @@ $('ixSlider').oninput = (e) => {
 const v = Number(e.target.value);
 $('ixValue').textContent = Math.round((v / 255) * 100) + '%';
 apiState({ seg: [{ id: (app.state && app.state.mainseg) || 0, ix: v }] });
+};
+$('ofSlider').oninput = (e) => {
+const v = Number(e.target.value);
+$('ofValue').textContent = v > 0 ? `+${v}` : String(v);
+apiState({ seg: [{ id: (app.state && app.state.mainseg) || 0, of: v }] });
 };
 $('revSwitch').onclick = () => {
 haptic();

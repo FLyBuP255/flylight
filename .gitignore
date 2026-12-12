@@ -2,6 +2,7 @@ android-app/flylight.keystore
 android-app/build/
 android-app/*.idsig
 android-app/FlyLight.apk
+music-sync/config.json
 webapp/src.bak-v1/
 .env*
 **/.env*

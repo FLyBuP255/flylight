@@ -538,6 +538,11 @@
         $('ixSlider').value = String(main.ix ?? 128);
         $('ixValue').textContent = Math.round(((main.ix ?? 128) / 255) * 100) + '%';
       }
+      if (document.activeElement !== $('ofSlider')) {
+        const ofVal = main.of ?? 0;
+        $('ofSlider').value = String(ofVal);
+        $('ofValue').textContent = ofVal > 0 ? `+${ofVal}` : String(ofVal);
+      }
 
       highlightFx(main.fx ?? 0);
       highlightPalette(main.pal ?? 0);
@@ -1298,6 +1303,12 @@
       const v = Number(e.target.value);
       $('ixValue').textContent = Math.round((v / 255) * 100) + '%';
       apiState({ seg: [{ id: (app.state && app.state.mainseg) || 0, ix: v }] });
+    };
+
+    $('ofSlider').oninput = (e) => {
+      const v = Number(e.target.value);
+      $('ofValue').textContent = v > 0 ? `+${v}` : String(v);
+      apiState({ seg: [{ id: (app.state && app.state.mainseg) || 0, of: v }] });
     };
 
     $('revSwitch').onclick = () => {
